@@ -103,3 +103,50 @@ soft-vcを用いたボイスチェンジャです。
 # Acknowledgments
 - 立ちずんだもん素材：https://seiga.nicovideo.jp/seiga/im10792934
 - いらすとや：https://www.irasutoya.com/
+
+## Prosty menedżer tabulatur
+
+Repozytorium zawiera narzędzie konsolowe `script/tablature_manager.py`, które pozwala budować własną bibliotekę tabulatur i eksportować je do plików PDF z akordami oraz liniami tabulatury.
+
+### Wymagania
+
+Do generowania PDF konieczna jest biblioteka [`reportlab`](https://pypi.org/project/reportlab/). Można ją doinstalować poleceniem:
+
+```
+pip install reportlab
+```
+
+### Format danych utworu
+
+Do biblioteki dodajemy utwory opisane w plikach JSON. Każdy plik powinien zawierać tytuł, opcjonalnego wykonawcę oraz listę sekcji z akordami i tabulaturą. Przykładowy plik znajduje się w `script/examples/sample_song.json`.
+
+### Podstawowe użycie
+
+1. Dodanie tabulatury do biblioteki:
+   ```
+   python script/tablature_manager.py --library moja_biblioteka.json add script/examples/sample_song.json
+   ```
+2. Wyświetlenie listy dostępnych utworów:
+   ```
+   python script/tablature_manager.py --library moja_biblioteka.json list
+   ```
+3. Eksport do PDF:
+   ```
+   python script/tablature_manager.py --library moja_biblioteka.json export "Akordy Przykładowe" output.pdf
+   ```
+
+### Szybki skrypt „jak to działa”
+
+Jeśli chcesz odpalić cały flow jednym poleceniem (add → list → export), uruchom:
+
+```
+bash script/how_it_works.sh
+```
+
+Opcjonalnie możesz podać własne ścieżki:
+
+```
+bash script/how_it_works.sh /tmp/moje_tab.json /tmp/moje_tab.pdf
+```
+
+Wygenerowany PDF zawiera nagłówek z tytułem i nazwą wykonawcy, nazwy sekcji, linię z akordami oraz zapis tabulatury przy użyciu kroju Courier, co ułatwia wydrukowanie lub zapis cyfrowy własnych aranżacji.
